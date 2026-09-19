@@ -1,0 +1,21 @@
+{
+  "id": "TIME-Projects",
+  "name": "Projects",
+  "icon": "🗂",
+  "entry": "index.html",
+  "tech": "web",
+  "group": "Big Picture",
+  "subGroup": "06a · Big Picture",
+  "kind": "web",
+  "class": "execution",
+  "stage": "06a",
+  "role": "execution",
+  "description": "EXECUTION: PROJECTS — which plan the shell is reading. Picking one here sets it for the GANTT, the TimeLine display and the strip above the taskbar; they share one localStorage key, so there is only ever one open project.",
+  "topic": "APK.audio/Gui/Display/Projects",
+  "requires": [
+    "/api/fs"
+  ],
+  "feeds": [
+    "APK:Softapps/TIME/GANTT"
+  ]
+}
