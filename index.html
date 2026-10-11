@@ -285,6 +285,12 @@
        setting, so there is only ever one open project. A project that names a
        narrative shows the chain it came out of: drawing, then narrative, then
        this.</p>
+    <div style="margin-top: 12px; display: flex; gap: 10px;">
+        <button type="button" id="btn-cannon-widget-launcher" class="action-btn"
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(244, 144, 44, 0.16); border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-weight: 600; font-size: 12px; cursor: pointer;">
+            <span>💣</span> Open Cannon Widget Launcher
+        </button>
+    </div>
 </header>
 
 <main>
@@ -749,6 +755,26 @@
                 'Could not read the GANTT folder: ' + err.message;
             setStatus('Nothing listed.');
         });
+
+    var cannonBtn = document.getElementById('btn-cannon-widget-launcher');
+    if (cannonBtn) {
+        cannonBtn.onclick = function () {
+            var targetApp = {
+                id: 'CannonLauncher',
+                name: 'Cannon Launcher',
+                icon: '💣',
+                group: 'Big Picture',
+                subGroup: '06a · Big Picture',
+                kind: 'cannonlauncher',
+                class: 'execution'
+            };
+            if (window.parent && window.parent.OS && typeof window.parent.OS.launchApp === 'function') {
+                window.parent.OS.launchApp(targetApp);
+            } else if (window.OS && typeof window.OS.launchApp === 'function') {
+                window.OS.launchApp(targetApp);
+            }
+        };
+    }
 }());
 </script>
 
