@@ -38,7 +38,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects</title>
-<link rel="icon" href="../GANTT/favicon.png">
+<link rel="icon" href="../../TIME/TIME.gantt/favicon.png">
 <style>
     :root {
         --accent: rgb(244, 144, 44);
@@ -307,13 +307,13 @@
     /* Where the projects live. They are the .json files sitting next to the
        GANTT, because that is the folder the GANTT fetches them from — this page
        is a reader of that folder, not a second place to register a project. */
-    var GANTT_DIR = '../GANTT/';
-    var GANTT_REPO_PATH = 'APK:Softapps/TIME/GANTT';
+    var GANTT_DIR = '../../TIME/TIME.gantt/';
+    var GANTT_REPO_PATH = 'APK:Softapps/TIME/TIME.gantt';
 
     /* The narratives are a sibling folder, fetched by relative path for the same
        reason the projects are: served straight off disk there is no API to ask,
        and a narrative is named by id so there is nothing to list. */
-    var NARRATIVE_DIR = '../Narratives/';
+    var NARRATIVE_DIR = '../../TIME/TIME.Narratives/';
     var SELECTION_KEY = 'gantt_project_path';
     var DEFAULT_PROJECT = 'APK.audio.json';
 
