@@ -11,3 +11,7 @@ and falls back to probing three known file names when that API is absent.
 - [Delivery](Documentation/🌍Publishing/DELIVERY.md) — which image carries it and where it lands.
 
 Remote: https://github.com/LikeDotAudio/APK.softapp.MANAGEMENT.Projects
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 13:31 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
