@@ -38,9 +38,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects</title>
+<!-- The accent is the token (contracts/tokens/brand.json), never restated here. -->
+<link rel="stylesheet" href="/APK:OS/vendor/apk-contracts/apk-tokens.css">
 <style>
     :root {
-        --accent: rgb(244, 144, 44);
+        --accent: var(--apk-accent);
         --bg-dark: #121212;
         --bg-panel: #1a1a1a;
         --bg-raised: #202020;
@@ -117,7 +119,7 @@
 
     .card.current {
         border-color: var(--accent);
-        box-shadow: inset 0 0 0 1px rgba(244, 144, 44, 0.28);
+        box-shadow: inset 0 0 0 1px rgba(var(--apk-accent-rgb), 0.28);
     }
 
     /* A project that has not been built yet is not a broken one. It is drawn
@@ -182,7 +184,7 @@
         border: 1px solid var(--border-color);
         border-left: 2px solid var(--accent);
         border-radius: 5px;
-        background: rgba(244, 144, 44, 0.05);
+        background: rgba(var(--apk-accent-rgb), 0.05);
     }
 
     .chain-label {
@@ -246,7 +248,7 @@
 
     .actions .primary {
         border-color: var(--accent);
-        background: rgba(244, 144, 44, 0.12);
+        background: rgba(var(--apk-accent-rgb), 0.12);
         color: var(--accent);
     }
 
@@ -286,7 +288,7 @@
        this.</p>
     <div style="margin-top: 12px; display: flex; gap: 10px;">
         <button type="button" id="btn-cannon-widget-launcher" class="action-btn"
-                style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(244, 144, 44, 0.16); border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-weight: 600; font-size: 12px; cursor: pointer;">
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(var(--apk-accent-rgb), 0.16); border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-weight: 600; font-size: 12px; cursor: pointer;">
             <span>💣</span> Open Cannon Widget Launcher
         </button>
     </div>
