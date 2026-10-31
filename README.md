@@ -2,9 +2,11 @@
 
 A single-page softapp for `APK.audio` that lists the GANTT's project files, describes each one
 from the file itself (roots, tasks, base date, the narrative it came from), and sets which one is
-the open project. The choice is one localStorage key, `gantt_project_path`, shared with
-TIME.gantt, the TimeLine display and the taskbar strip. It lists the folder through `/api/fs`
-and falls back to probing three known file names when that API is absent.
+the open project. Everything about a GANTT project — the format, the tree walk, the open-project
+selection, the autosave — is read through TIME.gantt's published `project-format.js`; this page
+spells no storage key. It lists the folder through `/api/fs` and, when that API is absent, reads
+the GANTT's own `projects.json` index. Logic in `projects.js`; `npm test` runs it against the
+real TIME.gantt reader and files.
 
 - [Principles](Documentation/🏛Philosophy/PRINCIPLES.md) — what it keeps, and where it falls short of what it claims.
 - [Architecture](Documentation/🧩Manual and Artifacts/ARCHITECTURE.md) — how it is launched, its parts, and its data flow.

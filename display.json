@@ -10,7 +10,7 @@
   "class": "execution",
   "stage": "06a",
   "role": "execution",
-  "description": "EXECUTION: PROJECTS — which plan the shell is reading. Picking one here sets it for the GANTT, the TimeLine display and the strip above the taskbar; they share one localStorage key, so there is only ever one open project.",
+  "description": "EXECUTION: PROJECTS — which plan the shell is reading. Picking one here sets it for the GANTT, the TimeLine display and the strip above the taskbar; they all read the open project through the GANTT's published reader (TIME.gantt/project-format.js), so there is only ever one open project.",
   "topic": "APK.audio/Gui/Display/Projects",
   "requires": [
     "/api/fs"

@@ -1,0 +1,8 @@
+{
+  "name": "management-projects",
+  "private": true,
+  "description": "No build. npm test runs the picker's logic against the sibling TIME.gantt reader and files.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
