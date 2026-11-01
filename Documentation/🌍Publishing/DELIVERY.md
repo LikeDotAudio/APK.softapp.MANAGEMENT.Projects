@@ -35,3 +35,6 @@ Part of the APK:OS shell: the "Projects" tile (Launch Pad, stage 06a); it sets t
 - **Hard-coded `KNOWN` list removed** — without `/api/fs` the page reads the GANTT's `projects.json` (published and kept current by TIME.gantt's `npm test`). `sandbox.json`, which the old list missed, now appears. Verified: headless load against a plain static server listed all four projects.
 - **Locations from the manifest** — the GANTT folder comes from `display.json` `feeds` (`ganttDirFromFeed`), the narratives folder from the GANTT reader, the favicon from the GANTT dir; no `../../TIME/…` literal remains.
 - **Script moved to `projects.js` with node tests** — `tests/projects.test.js` (7 tests: location, index/listing, describe, newer format, selection, sorting) via `npm test`. Also fixed the stale narrative README path in the header comment.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
