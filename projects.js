@@ -392,14 +392,54 @@
         });
     }
 
-    getJson('display.json')
-        .then(feedFromDisplay, function () { return DEFAULT_FEED; })
-        .then(boot)
-        .catch(function (err) {
-            document.getElementById('note').textContent =
-                'Could not read the GANTT folder: ' + err.message;
-            setStatus('Nothing listed.');
+    var SDK = root.APKSoftapp;
+    if (SDK) {
+        SDK.describe({
+            name: 'Projects',
+            does: 'Picks the one open project the GANTT, the TimeLine display and the taskbar strip all read.',
+            inputs: [
+                { name: 'display.json feeds', from: 'this app (where the GANTT lives)', kind: 'file' },
+                { name: 'GANTT folder listing', from: '/api/fs on the OS server', kind: 'http' },
+                { name: 'projects.json index', from: 'TIME.gantt (when there is no OS server)', kind: 'file' },
+                { name: 'project-format.js', from: 'TIME.gantt (the GANTT reader)', kind: 'file' },
+                { name: 'each project .json and its narrative', from: 'TIME.gantt', kind: 'file' }
+            ],
+            outputs: [
+                { name: 'the open-project selection', to: 'browser storage, shared with the GANTT', kind: 'storage' },
+                { name: 'Open in GANTT', to: 'a link to the GANTT on that project', kind: 'link' }
+            ],
+            controls: [
+                { name: 'Open in GANTT', how: 'opens the project in the GANTT and makes it the open project' },
+                { name: 'Make it the open project', how: 'remembers the pick; the TimeLine and strip follow on their next read' },
+                { name: 'Discard unsaved edits…', how: 'opens the GANTT, which shows what is held and asks' },
+                { name: 'Open Cannon Widget Launcher', how: 'asks APK:OS to open the Cannon Launcher window' }
+            ],
+            problems: ['fetch_failed', 'http_not_found', 'bad_json', 'storage_full', 'sdk_missing']
         });
+    }
+
+    function load() {
+        document.getElementById('note').textContent = 'Reading the GANTT folder…';
+        getJson('display.json')
+            .then(feedFromDisplay, function () { return DEFAULT_FEED; })
+            .then(boot)
+            .catch(function (err) {
+                document.getElementById('note').textContent =
+                    'Could not read the GANTT folder: ' + err.message;
+                setStatus('Nothing listed.');
+                if (!SDK) return;
+                SDK.showProblem(/^HTTP 404/.test(err.message) ? 'http_not_found'
+                        : /^HTTP \d/.test(err.message) ? 'http_server_error' : err, {
+                    into: document.getElementById('note'),
+                    subject: 'the GANTT folder',
+                    detail: err.message,
+                    fix: ['Check TIME.gantt is next to this app (display.json feeds names where it lives).',
+                          'Without the OS server the GANTT\'s projects.json and project-format.js must be published beside it.'],
+                    onRetry: load
+                });
+            });
+    }
+    load();
 
     var cannonBtn = document.getElementById('btn-cannon-widget-launcher');
     if (cannonBtn) {
@@ -417,6 +457,9 @@
                 window.parent.OS.launchApp(targetApp);
             } else if (window.OS && typeof window.OS.launchApp === 'function') {
                 window.OS.launchApp(targetApp);
+            } else {
+                setStatus('The Cannon Launcher opens as an APK:OS window, and this page is not inside APK:OS. ' +
+                    'Open Projects from the APK:OS launcher, then press the button again.');
             }
         };
     }
