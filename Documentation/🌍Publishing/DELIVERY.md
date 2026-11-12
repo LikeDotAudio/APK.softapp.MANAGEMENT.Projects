@@ -36,5 +36,14 @@ Part of the APK:OS shell: the "Projects" tile (Launch Pad, stage 06a); it sets t
 - **Locations from the manifest** — the GANTT folder comes from `display.json` `feeds` (`ganttDirFromFeed`), the narratives folder from the GANTT reader, the favicon from the GANTT dir; no `../../TIME/…` literal remains.
 - **Script moved to `projects.js` with node tests** — `tests/projects.test.js` (7 tests: location, index/listing, describe, newer format, selection, sorting) via `npm test`. Also fixed the stale narrative README path in the header comment.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`ce8f123`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`d443d31`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`bfd697a`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`7ca29f4`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
