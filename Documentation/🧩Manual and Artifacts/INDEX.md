@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | MANAGEMENT.Projects architecture |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.MANAGEMENT.Projects — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — MANAGEMENT.Projects |
 <!-- /wiki:index -->
